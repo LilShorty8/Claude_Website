@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ biz.name }}{% endblock %}
+{% block body %}
+<header>
+  <div>
+    <h1>{{ biz.name }}</h1>
+    <div class="sub">Lead dashboard · ID <code>{{ biz.id }}</code></div>
+  </div>
+  <a class="btn-ghost" href="/dashboard/logout" style="padding:6px 12px;border-radius:7px;text-decoration:none">Sign out</a>
+</header>
+<main>
+  <div class="stat">
+    <div><b>{{ new_count }}</b>New leads</div>
+    <div><b>{{ leads|length }}</b>Total leads</div>
+    <div><b>{{ bookings|length }}</b>Bookings</div>
+  </div>
+
+  <div class="card">
+    <h2>Leads</h2>
+    {% if leads %}
+    <table>
+      <tr><th>When</th><th>Name</th><th>Phone</th><th>Detail</th><th>Source</th><th>Status</th></tr>
+      {% for l in leads %}
+      <tr>
+        <td>{{ l.created_at[:16].replace("T"," ") }}</td>
+        <td>{{ l.name or "—" }}</td>
+        <td>{% if l.phone %}<a href="tel:{{ l.phone }}">{{ l.phone }}</a>{% else %}—{% endif %}
+            {% if l.email %}<br><small>{{ l.email }}</small>{% endif %}</td>
+        <td>{{ l.detail or "—" }}</td>
+        <td><span class="src">{{ l.source }}</span></td>
+        <td>
+          <form class="inline" method="post" action="/dashboard/leads/{{ l.id }}/status">
+            <span class="pill {{ l.status }}">{{ l.status }}</span>
+            <select name="status" onchange="this.form.submit()">
+              {% for s in ["new","contacted","won","lost"] %}
+              <option value="{{ s }}" {% if s==l.status %}selected{% endif %}>{{ s }}</option>
+              {% endfor %}
+            </select>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="empty">No leads yet. Once the site is live, form and chat submissions land here.</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Booking requests</h2>
+    {% if bookings %}
+    <table>
+      <tr><th>Requested time</th><th>Name</th><th>Phone</th><th>Service</th><th>Notes</th><th>Status</th></tr>
+      {% for b in bookings %}
+      <tr>
+        <td>{{ b.slot_start.replace("T"," ") }}</td>
+        <td>{{ b.name or "—" }}</td>
+        <td>{% if b.phone %}<a href="tel:{{ b.phone }}">{{ b.phone }}</a>{% else %}—{% endif %}</td>
+        <td>{{ b.service or "—" }}</td>
+        <td>{{ b.notes or "—" }}</td>
+        <td><span class="src">{{ b.status }}</span></td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="empty">No booking requests yet.</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Chat conversations</h2>
+    {% if sessions %}
+    <table>
+      <tr><th>Last message</th><th>Turns</th><th></th></tr>
+      {% for s in sessions %}
+      <tr>
+        <td>{{ s.last_at[:16].replace("T"," ") }}</td>
+        <td>{{ s.turns }}</td>
+        <td><a href="/dashboard/chat/{{ s.session_id }}">View transcript →</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="empty">No chat conversations yet.</p>{% endif %}
+  </div>
+</main>
+{% endblock %}

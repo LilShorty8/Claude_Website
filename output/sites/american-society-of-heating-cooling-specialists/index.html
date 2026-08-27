@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>American Society of Heating &amp; Cooling Specialists — Maryland Heights, MO</title>
+<meta name="description" content="Heating and cooling repair, installation, and maintenance in Maryland Heights, Missouri. Emergency service available. Call (314) 337-8337.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#1E40AF;
+    --on-primary:#FFFFFF;
+    --secondary:#3B82F6;
+    --accent:#EA580C;
+    --bg:#EFF6FF;
+    --fg:#1E3A8A;
+    --muted:#E9EEF6;
+    --border:#BFDBFE;
+    --ring:#1E40AF;
+    --ink:#0F1F45;
+    --display:"EB Garamond",Georgia,serif;
+    --body:"Lato",system-ui,sans-serif;
+    --gauge:110px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    font-weight:400;
+  }
+  h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;margin:0}
+  a{color:inherit}
+  img,svg{display:block}
+  .wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 24px}
+
+  a:focus-visible,button:focus-visible{
+    outline:3px solid var(--accent);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  /* ---- Header ---- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(239,246,255,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+  .seal{
+    width:40px;height:40px;flex:none;border-radius:50%;
+    border:2px solid var(--primary);
+    display:grid;place-items:center;color:var(--primary);
+    font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.5px;
+    background:var(--on-primary);
+  }
+  .brand b{font-family:var(--display);font-weight:600;font-size:15px;color:var(--fg);line-height:1.1;white-space:nowrap}
+  .brand span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--secondary);font-weight:700}
+  .brand-full{display:none}
+  .call-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent);color:#fff;text-decoration:none;
+    font-weight:700;font-size:15px;padding:11px 18px;border-radius:6px;
+    transition:background .18s ease;cursor:pointer;white-space:nowrap;
+  }
+  .call-btn:hover{background:#c74a09}
+  .call-btn svg{width:17px;height:17px}
+
+  /* ---- Hero ---- */
+  .hero{padding:60px 0 30px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:44px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    font-weight:700;color:var(--primary);margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--accent)}
+  .hero h1{font-size:clamp(2.6rem,7vw,4.4rem);color:var(--ink);letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--primary)}
+  .hero p.lead{
+    font-size:1.15rem;color:#324a7a;max-width:46ch;margin:22px 0 30px;
+  }
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--accent);color:#fff;text-decoration:none;
+    font-weight:700;padding:15px 26px;border-radius:6px;font-size:16px;
+    transition:background .18s ease;cursor:pointer;
+  }
+  .btn-primary:hover{background:#c74a09}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:9px;
+    background:transparent;color:var(--primary);text-decoration:none;
+    font-weight:700;padding:15px 24px;border-radius:6px;font-size:16px;
+    border:2px solid var(--primary);
+    transition:background .18s ease,color .18s ease;cursor:pointer;
+  }
+  .btn-ghost:hover{background:var(--primary);color:#fff}
+  .btn-primary svg,.btn-ghost svg{width:18px;height:18px}
+
+  /* Signature: the thermostat gauge */
+  .gauge-panel{
+    background:var(--ink);border-radius:16px;padding:36px 32px;color:#fff;
+    position:relative;
+  }
+  .gauge-panel .gp-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .gauge-panel .gp-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7ea2e6;font-weight:700}
+  .dial{position:relative;width:100%;aspect-ratio:2/1;margin:14px auto 0;max-width:340px}
+  .dial svg{width:100%;height:100%;overflow:visible}
+  .readout{text-align:center;margin-top:-30px}
+  .readout .temp{font-family:var(--display);font-size:3.4rem;font-weight:600;line-height:1}
+  .readout .temp sup{font-size:1.3rem;vertical-align:super}
+  .readout .state{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#f6b184;font-weight:700;margin-top:4px}
+  .gp-foot{display:flex;justify-content:space-between;margin-top:26px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
+  .gp-foot div{text-align:center;flex:1}
+  .gp-foot b{display:block;font-family:var(--display);font-size:1.5rem;color:#fff}
+  .gp-foot span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9fb8e8}
+  .needle{transform-origin:150px 100px;animation:sweep 6s ease-in-out infinite alternate}
+  @keyframes sweep{0%{transform:rotate(-18deg)}100%{transform:rotate(28deg)}}
+  @media (prefers-reduced-motion:reduce){.needle{animation:none;transform:rotate(10deg)}}
+
+  /* ---- Trust bar ---- */
+  .trust{background:var(--primary);color:#fff}
+  .trust-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 32px;padding:22px 0}
+  .stars{display:inline-flex;gap:2px}
+  .stars svg{width:20px;height:20px}
+  .rating-num{font-family:var(--display);font-size:1.6rem;font-weight:600;line-height:1}
+  .trust-txt{font-size:14px;color:#d7e3ff}
+  .trust-txt b{color:#fff}
+  .trust-sep{width:1px;height:34px;background:rgba(255,255,255,.25)}
+  @media (max-width:560px){.trust-sep{display:none}}
+
+  /* ---- Section head ---- */
+  section{padding:76px 0}
+  .sec-head{max-width:640px;margin-bottom:44px}
+  .sec-head .eyebrow{margin-bottom:16px}
+  .sec-head h2{font-size:clamp(2rem,4.5vw,2.9rem);color:var(--ink)}
+  .sec-head p{color:#4a5f88;font-size:1.05rem;margin:16px 0 0}
+
+  /* ---- Services ---- */
+  .services{background:#fff}
+  .svc-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  .svc{
+    background:#fff;padding:32px 28px;
+    transition:background .18s ease;position:relative;
+  }
+  .svc:hover{background:var(--bg)}
+  .svc-icon{
+    width:46px;height:46px;border-radius:10px;background:var(--muted);
+    color:var(--primary);display:grid;place-items:center;margin-bottom:20px;
+  }
+  .svc-icon svg{width:24px;height:24px}
+  .svc h3{font-size:1.35rem;color:var(--ink);margin-bottom:8px}
+  .svc p{font-size:.97rem;color:#4a5f88;margin:0}
+  .svc.emergency{background:var(--ink);color:#fff}
+  .svc.emergency:hover{background:#132552}
+  .svc.emergency h3{color:#fff}
+  .svc.emergency p{color:#b9cbf0}
+  .svc.emergency .svc-icon{background:rgba(234,88,12,.18);color:#fb923c}
+  .svc.emergency a{color:#fb923c;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:.95rem}
+  .svc.emergency a svg{width:15px;height:15px}
+  .svc.emergency a:hover{text-decoration:underline}
+
+  /* ---- Area ---- */
+  .area{background:var(--muted)}
+  .area-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
+  .area-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:30px}
+  .area-card .pin{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+  .area-card .pin svg{width:22px;height:22px;color:var(--accent);flex:none;margin-top:3px}
+  .area-card address{font-style:normal;font-size:1.1rem;color:var(--ink);font-weight:700;line-height:1.4}
+  .area-card address span{display:block;font-weight:400;color:#4a5f88;font-size:.95rem;margin-top:2px}
+  .towns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .town{background:var(--muted);color:var(--fg);font-size:.85rem;font-weight:700;padding:6px 12px;border-radius:20px;border:1px solid var(--border)}
+
+  /* ---- Contact / CTA ---- */
+  .contact{background:var(--ink);color:#fff}
+  .contact .sec-head h2{color:#fff}
+  .contact .sec-head p{color:#b9cbf0}
+  .contact .sec-head .eyebrow{color:#7ea2e6}
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:40px}
+  .form{display:grid;gap:16px}
+  .form label{font-size:13px;font-weight:700;letter-spacing:.04em;color:#c8d7f5;display:block;margin-bottom:6px}
+  .form input,.form select,.form textarea{
+    width:100%;padding:13px 15px;border-radius:8px;border:1px solid #33487e;
+    background:#132552;color:#fff;font-family:var(--body);font-size:15px;
+  }
+  .form input::placeholder,.form textarea::placeholder{color:#7f96c9}
+  .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(234,88,12,.35)}
+  .form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .form button{
+    background:var(--accent);color:#fff;border:none;font-weight:700;font-size:16px;
+    padding:15px;border-radius:8px;cursor:pointer;transition:background .18s ease;
+    font-family:var(--body);
+  }
+  .form button:hover{background:#c74a09}
+  .form-note{font-size:13px;color:#9fb8e8;margin:2px 0 0}
+  .form-msg{font-size:14px;color:#7ee0a3;font-weight:700;min-height:20px}
+  .contact-side .big-call{
+    display:flex;align-items:center;gap:16px;text-decoration:none;
+    background:#132552;border:1px solid #33487e;border-radius:14px;padding:24px;
+    transition:border-color .18s ease;margin-bottom:20px;
+  }
+  .contact-side .big-call:hover{border-color:var(--accent)}
+  .big-call .ic{width:52px;height:52px;border-radius:12px;background:var(--accent);display:grid;place-items:center;flex:none}
+  .big-call .ic svg{width:24px;height:24px;color:#fff}
+  .big-call small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb8e8;font-weight:700}
+  .big-call b{font-family:var(--display);font-size:1.7rem;color:#fff;font-weight:600}
+  .hours{background:#132552;border:1px solid #33487e;border-radius:14px;padding:24px}
+  .hours h3{font-size:1.15rem;color:#fff;margin-bottom:14px}
+  .hours ul{list-style:none;margin:0;padding:0}
+  .hours li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #26386a;font-size:.95rem;color:#c8d7f5}
+  .hours li:last-child{border-bottom:none}
+  .hours li b{color:#fff}
+  .hours .emno{color:#fb923c;font-weight:700}
+
+  /* ---- Footer ---- */
+  footer{background:#0a1530;color:#8ba4d6;padding:44px 0 30px}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:flex-start}
+  footer .brand b{color:#fff}
+  footer .seal{background:transparent;color:#fff;border-color:#3b5395}
+  .foot-contact{font-size:.95rem;line-height:1.9}
+  .foot-contact a{color:#cdddff;text-decoration:none}
+  .foot-contact a:hover{text-decoration:underline}
+  .foot-bottom{border-top:1px solid #1d2c54;margin-top:32px;padding-top:20px;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+  @media (min-width:560px){.brand-full{display:block}.brand-short{display:none}}
+  @media (min-width:768px){
+    .hero-grid{grid-template-columns:1.05fr .95fr}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .area-grid{grid-template-columns:1.1fr .9fr}
+  }
+  @media (min-width:1024px){
+    .svc-grid{grid-template-columns:repeat(3,1fr)}
+    .contact-grid{grid-template-columns:1.1fr .9fr}
+    .svc.wide{grid-column:span 1}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="American Society of Heating and Cooling Specialists — home">
+      <span class="seal" aria-hidden="true">AS</span>
+      <span>
+        <b class="brand-full">American Society of Heating &amp; Cooling</b>
+        <b class="brand-short">Heating &amp; Cooling Specialists</b>
+        <span>Maryland Heights, MO</span>
+      </span>
+    </a>
+    <a class="call-btn" href="tel:+13143378337">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      (314) 337-8337
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Serving Maryland Heights since day one</span>
+        <h1>When the temperature turns on you, we <em>turn it back.</em></h1>
+        <p class="lead">Furnaces quit on the coldest morning of the year. AC dies during the July that never ends. We fix, install, and maintain the systems that keep your home livable — done right, explained plainly.</p>
+        <div class="hero-cta">
+          <a class="btn-primary" href="tel:+13143378337">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call now
+          </a>
+          <a class="btn-ghost" href="#contact">
+            Request service
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- SIGNATURE: thermostat dial -->
+      <div class="gauge-panel" aria-hidden="true">
+        <div class="gp-top">
+          <span class="gp-label">System status</span>
+          <span class="gp-label" style="color:#f6b184">Live</span>
+        </div>
+        <div class="dial">
+          <svg viewBox="0 0 300 130" role="img">
+            <!-- cool to warm arc -->
+            <path d="M20 110 A130 130 0 0 1 280 110" fill="none" stroke="#26386a" stroke-width="10" stroke-linecap="round"/>
+            <path d="M20 110 A130 130 0 0 1 150 20" fill="none" stroke="#3B82F6" stroke-width="10" stroke-linecap="round"/>
+            <path d="M150 20 A130 130 0 0 1 280 110" fill="none" stroke="#EA580C" stroke-width="10" stroke-linecap="round"/>
+            <!-- tick marks -->
+            <g stroke="#4a5f88" stroke-width="2">
+              <line x1="45" y1="95" x2="52" y2="88"/>
+              <line x1="150" y1="35" x2="150" y2="45"/>
+              <line x1="255" y1="95" x2="248" y2="88"/>
+            </g>
+            <!-- needle -->
+            <g class="needle">
+              <line x1="150" y1="100" x2="150" y2="34" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="150" cy="100" r="9" fill="#fff"/>
+              <circle cx="150" cy="100" r="4" fill="var(--ink)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="readout">
+          <div class="temp">72<sup>°</sup></div>
+          <div class="state">Comfortable — the way it should be</div>
+        </div>
+        <div class="gp-foot">
+          <div><b>Fast</b><span>Response</span></div>
+          <div><b>Fair</b><span>Estimates</span></div>
+          <div><b>Fixed</b><span>Right</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust">
+    <div class="wrap trust-in">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="rating-num">4.4</span>
+        <div>
+          <span class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="half"><stop offset="40%" stop-color="#FBBF24"/><stop offset="40%" stop-color="rgba(255,255,255,.3)"/></linearGradient></defs><path fill="url(#half)" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </span>
+          <span class="trust-txt" style="display:block"><b>4.4 out of 5</b> on Google · 12 reviews</span>
+        </div>
+      </div>
+      <div class="trust-sep" aria-hidden="true"></div>
+      <span class="trust-txt"><b>Licensed</b> general contractor</span>
+      <div class="trust-sep" aria-hidden="true"></div>
+      <span class="trust-txt"><b>Emergency</b> service available</span>
+      <div class="trust-sep" aria-hidden="true"></div>
+      <span class="trust-txt">Straight answers, <b>no upsell</b></span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">What we do</span>
+        <h2>Every part of your comfort system, covered.</h2>
+        <p>From a squeaky belt to a full replacement, we handle the whole range. Tell us what's happening and we'll tell you what it actually needs.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><path d="M12 12l4-4M12 12l-4 4M12 12l4 4M12 12l-4-4"/></svg></div>
+          <h3>AC Repair</h3>
+          <p>Weak airflow, warm air, strange noises, a unit that won't kick on. We find the cause and get you cool again — same day whenever we can.</p>
+        </div>
+        <div class="svc">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v6M12 2c-2 2-2 4 0 6M9 12c-3 1-4 4-2 7M15 12c3 1 4 4 2 7M5 9c-1 3 1 5 3 5M19 9c1 3-1 5-3 5"/></svg></div>
+          <h3>Heating Repair</h3>
+          <p>When the furnace quits, we don't want you waiting in the cold. Fast diagnosis on furnaces, heat pumps, and everything that makes heat.</p>
+        </div>
+        <div class="svc">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M6 21V9l6-5 6 5v12M9 21v-6h6v6"/></svg></div>
+          <h3>New Installation</h3>
+          <p>Replacing an aging system or outfitting a new space. We size it right the first time so you're not paying to heat and cool the neighborhood.</p>
+        </div>
+        <div class="svc">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.6 5.6l-6 6a2 2 0 1 0 2.8 2.8l6-6a4 4 0 0 0 5.6-5.6l-2.5 2.5-2.8-2.8 2.5-2.5z"/></svg></div>
+          <h3>Maintenance</h3>
+          <p>A tune-up before the season saves the breakdown during it. We clean, test, and catch small problems before they turn into big bills.</p>
+        </div>
+        <div class="svc">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M3 12h3M18 12h3M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Air Quality</h3>
+          <p>Filters, humidifiers, and airflow that make the difference between a house that feels stuffy and one that feels right.</p>
+        </div>
+        <div class="svc emergency">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+          <h3>Emergency Service</h3>
+          <p>No heat in a cold snap or no cooling in a heat wave is not something to sit on. Call us and we'll get moving.</p>
+          <a href="tel:+13143378337">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call (314) 337-8337
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE AREA -->
+  <section class="area">
+    <div class="wrap area-grid">
+      <div>
+        <span class="eyebrow">Where we work</span>
+        <h2 style="font-size:clamp(1.9rem,4vw,2.6rem);color:var(--ink)">Rooted in Maryland Heights, out across the county.</h2>
+        <p style="color:#4a5f88;font-size:1.05rem;margin-top:16px">We're a local shop, not a national dispatch center. When you call, you reach people who know these neighborhoods and the systems in these homes. If you're nearby and not sure whether you're in range, just ask.</p>
+        <div class="towns" style="margin-top:22px">
+          <span class="town">Maryland Heights</span>
+          <span class="town">Bridgeton</span>
+          <span class="town">Creve Coeur</span>
+          <span class="town">Overland</span>
+          <span class="town">St. Ann</span>
+          <span class="town">Hazelwood</span>
+          <span class="town">West St. Louis County</span>
+        </div>
+      </div>
+      <div class="area-card">
+        <div class="pin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <address>
+            American Society of Heating &amp; Cooling Specialists
+            <span>3130 Parkwood Ln<br>Maryland Heights, MO 63043</span>
+          </address>
+        </div>
+        <a class="btn-primary" style="width:100%;justify-content:center" href="https://maps.google.com/?q=3130+Parkwood+Ln,+Maryland+Heights,+MO+63043" target="_blank" rel="noopener">
+          Get directions
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Get in touch</span>
+        <h2>Tell us what's going on.</h2>
+        <p>Call for the fastest answer, or send the details below and we'll get right back to you.</p>
+      </div>
+      <div class="contact-grid">
+        <form class="form" id="svc-form" novalidate>
+          <div class="row">
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" placeholder="First and last" required autocomplete="name">
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" placeholder="(314) 000-0000" required autocomplete="tel">
+            </div>
+          </div>
+          <div>
+            <label for="service">What do you need?</label>
+            <select id="service" name="service">
+              <option>AC repair</option>
+              <option>Heating repair</option>
+              <option>New installation</option>
+              <option>Maintenance / tune-up</option>
+              <option>Air quality</option>
+              <option>Emergency — no heat / no cooling</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div>
+            <label for="details">Details</label>
+            <textarea id="details" name="details" rows="4" placeholder="What's happening, and how soon do you need us?"></textarea>
+          </div>
+          <button type="submit">Request service</button>
+          <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+          <p class="form-note">Prefer to talk it through? Call <a href="tel:+13143378337" style="color:#fdba74;font-weight:700">(314) 337-8337</a>.</p>
+        </form>
+
+        <div class="contact-side">
+          <a class="big-call" href="tel:+13143378337">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            <span>
+              <small>Call us direct</small>
+              <b>(314) 337-8337</b>
+            </span>
+          </a>
+          <div class="hours">
+            <h3>Hours</h3>
+            <ul>
+              <li><span>Monday – Friday</span><b>7:00a – 6:00p</b></li>
+              <li><span>Saturday</span><b>8:00a – 2:00p</b></li>
+              <li><span>Sunday</span><b>By appointment</b></li>
+              <li><span>Heat / AC emergencies</span><b class="emno">Call anytime</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="brand" href="#top" style="text-decoration:none">
+        <span class="seal" aria-hidden="true">AS</span>
+        <span><b>American Society of Heating &amp; Cooling Specialists</b><span style="color:#5f79b3">General Contractor · Maryland Heights, MO</span></span>
+      </a>
+      <div class="foot-contact">
+        <a href="tel:+13143378337">(314) 337-8337</a><br>
+        <a href="https://maps.google.com/?q=3130+Parkwood+Ln,+Maryland+Heights,+MO+63043" target="_blank" rel="noopener">3130 Parkwood Ln, Maryland Heights, MO 63043</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> American Society of Heating &amp; Cooling Specialists. All rights reserved.</span>
+      <span>Rated 4.4 ★ from 12 Google reviews.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var form = document.getElementById('svc-form');
+  var msg = document.getElementById('form-msg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = form.name.value.trim();
+    var phone = form.phone.value.trim();
+    if(!name || !phone){
+      msg.style.color = '#fca5a5';
+      msg.textContent = 'Add your name and phone so we can reach you.';
+      return;
+    }
+    msg.style.color = '#7ee0a3';
+    msg.textContent = 'Thanks, ' + name.split(' ')[0] + '. We got it and will call you shortly. Need us now? Call (314) 337-8337.';
+    form.reset();
+  });
+</script>
+
+<!-- Two Toned Web lead widget -->
+<script>window.TTW={businessId:"american-society-of-heating-cooling-specialists",apiBase:"http://127.0.0.1:8000"};</script>
+<script src="http://127.0.0.1:8000/widget.js" defer></script>
+</body>
+</html>

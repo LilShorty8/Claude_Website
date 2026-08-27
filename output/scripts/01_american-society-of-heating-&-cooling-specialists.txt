@@ -1,0 +1,40 @@
+CALL: American Society of Heating & Cooling Specialists
+PHONE: (314) 337-8337
+PHONE (intl): +1 314-337-8337
+ADDRESS: 3130 Parkwood Ln, Maryland Heights, MO 63043, USA
+HOURS: Monday: Open 24 hours | Tuesday: Open 24 hours | Wednesday: Open 24 hours | Thursday: Open 24 hours | Friday: Open 24 hours | Saturday: Open 24 hours | Sunday: Open 24 hours
+RATING: 4.4 stars, 12 reviews
+DEMO SITE: (local file) output/sites/american-society-of-heating-cooling-specialists/index.html
+
+--- CALL SCRIPT ---
+
+**OPENER**
+"Hey, is this the owner over at American Society of Heating & Cooling Specialists? … Hey, I'm George — George Avagyan from Two Toned Web. I was looking you guys up and saw you've got a solid 4.4 stars on Google — 12 reviews, all pretty genuine-sounding. That's a good reputation. Did I catch you at an okay time, or is this a bad moment?"
+
+---
+
+**HOOK**
+"So the reason I'm calling — I noticed you don't have a website, and honestly, with the reputation you've already built, I thought it was worth a shot — so I actually went ahead and built you one. It's a free demo, no strings attached. If you've got 30 seconds, I can text or email you the link right now and you can pull it up while we're on the phone."
+
+---
+
+**VALUE**
+"An established shop with solid reviews but no website is basically invisible to anyone in Maryland Heights who's googling for HVAC help right now — and those are warm leads that are going straight to a competitor."
+
+---
+
+**OBJECTIONS**
+
+*"Not interested."*
+"Totally fair — but it's already built and it's free to look at, so the worst case is you tell me it's not for you."
+
+*"I'm too busy right now."*
+"No worries at all — that's kind of why I called instead of just showing up. I can send the link and you look at it whenever you've got five quiet minutes."
+
+*"How much does it cost?"*
+"The demo is completely free — if you like it and want to talk about taking it live, we can have that conversation, but there's zero pressure and zero cost just to look."
+
+---
+
+**CLOSE**
+"Can I shoot you the link right now — text or email, whichever is easier — and would you be open to just five minutes sometime later this week to tell me what you think?"

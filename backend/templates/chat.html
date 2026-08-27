@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Chat transcript{% endblock %}
+{% block body %}
+<header>
+  <div><h1>{{ biz.name }}</h1><div class="sub">Chat transcript · {{ session_id }}</div></div>
+  <a class="btn-ghost" href="/dashboard" style="padding:6px 12px;border-radius:7px;text-decoration:none">← Back</a>
+</header>
+<main>
+  <div class="card">
+    {% for m in msgs %}
+    <div style="margin-bottom:14px">
+      <div class="src">{{ "Receptionist" if m.role == "assistant" else "Visitor" }}</div>
+      <div>{{ m.content }}</div>
+    </div>
+    {% else %}
+    <p class="empty">No messages.</p>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

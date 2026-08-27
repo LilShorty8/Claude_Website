@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block body %}
+<div class="login card">
+  <h2>Sign in to your leads</h2>
+  {% if error %}<p style="color:var(--lost)">{{ error }}</p>{% endif %}
+  <form method="post" action="/dashboard/login">
+    <label>Business ID</label>
+    <input name="business_id" autocapitalize="off" autocomplete="username" required>
+    <label>Password</label>
+    <input name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+  </form>
+</div>
+{% endblock %}
